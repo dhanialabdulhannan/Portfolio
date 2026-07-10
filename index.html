@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhanial Abdul Hannan — AI & Data Science Engineer</title>
+<meta name="description" content="Portfolio of Dhanial Abdul Hannan, B.E. Artificial Intelligence & Data Science student specializing in media forensics and full stack development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E12;
+    --bg-panel:#10161C;
+    --bg-panel-2:#141C23;
+    --line: rgba(234,242,242,0.08);
+    --line-strong: rgba(234,242,242,0.16);
+    --text:#EAF2F2;
+    --text-muted:#8CA0A6;
+    --accent:#35F2C4;
+    --accent-dim:rgba(53,242,196,0.12);
+    --amber:#FFB454;
+    --amber-dim:rgba(255,180,84,0.12);
+    --radius:14px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+    opacity:0.5;
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+  ::selection{background:var(--accent); color:#04120E;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,14,18,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:600; font-size:17px;}
+  .brand .mark{
+    width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(135deg,var(--accent-dim),transparent);
+    border:1px solid var(--line-strong);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono'; font-size:12px; color:var(--accent); font-weight:600;
+  }
+  .nav-links{display:flex; gap:32px; font-size:14.5px; color:var(--text-muted);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    display:flex; align-items:center; gap:14px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 18px; border-radius:9px;
+    font-size:14px; font-weight:500;
+    border:1px solid var(--line-strong);
+    transition:all .2s;
+    white-space:nowrap;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--accent); color:#04120E; border-color:var(--accent); font-weight:600;}
+  .btn-primary:hover{background:#4FFFD8; transform:translateY(-1px);}
+  .btn-ghost{background:transparent; color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+  .menu-toggle{display:none; background:none; border:0; color:var(--text); font-size:22px; cursor:pointer;}
+
+  /* eyebrow */
+  .eyebrow{
+    font-family:'JetBrains Mono'; font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px var(--accent);}
+
+  /* HERO */
+  .hero{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px;
+    padding:96px 0 90px; align-items:center;
+  }
+  .hero h1{font-size:clamp(34px,5vw,54px); line-height:1.08; font-weight:700; margin-bottom:20px;}
+  .hero h1 span{color:var(--accent);}
+  .hero p.lede{color:var(--text-muted); font-size:17px; max-width:520px; margin-bottom:32px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px;}
+  .quick-stats{display:flex; gap:28px; flex-wrap:wrap;}
+  .quick-stats div{border-left:2px solid var(--line-strong); padding-left:12px;}
+  .quick-stats .num{font-family:'Space Grotesk'; font-size:20px; font-weight:700; color:var(--text);}
+  .quick-stats .lbl{font-size:12.5px; color:var(--text-muted); font-family:'JetBrains Mono';}
+
+  /* scan card */
+  .scan-card{
+    background:var(--bg-panel);
+    border:1px solid var(--line-strong);
+    border-radius:18px;
+    padding:28px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .scan-card::after{
+    content:'';
+    position:absolute; left:0; right:0; top:-20%;
+    height:40%;
+    background:linear-gradient(180deg, transparent, rgba(53,242,196,0.22), transparent);
+    animation:scan 3.2s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes scan{
+    0%{ top:-30%; }
+    50%{ top:110%; }
+    100%{ top:110%; }
+  }
+  .scan-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;}
+  .scan-top .mono{font-size:11.5px; color:var(--text-muted); letter-spacing:0.08em;}
+  .status-dot{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; color:var(--accent); font-family:'JetBrains Mono';}
+  .status-dot i{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent);}
+  .avatar{
+    width:100%; aspect-ratio:1/0.72; border-radius:12px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(53,242,196,0.18), transparent 55%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 14px),
+      var(--bg-panel-2);
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+    position:relative;
+  }
+  .avatar .initials{
+    font-family:'Space Grotesk'; font-weight:700; font-size:46px; color:var(--text);
+    opacity:0.9; letter-spacing:0.02em;
+  }
+  .verify-tag{
+    position:absolute; bottom:10px; right:10px;
+    font-family:'JetBrains Mono'; font-size:10.5px; color:var(--accent);
+    border:1px solid var(--accent); border-radius:6px; padding:3px 8px;
+    background:rgba(53,242,196,0.08);
+  }
+  .readout{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .readout div{
+    background:var(--bg-panel-2); border:1px solid var(--line);
+    border-radius:9px; padding:10px 12px;
+  }
+  .readout .k{font-family:'JetBrains Mono'; font-size:10.5px; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.06em;}
+  .readout .v{font-family:'Space Grotesk'; font-size:15px; font-weight:600;}
+
+  /* SECTION shared */
+  section{padding:90px 0; border-top:1px solid var(--line); position:relative;}
+  .section-head{margin-bottom:48px; max-width:640px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,34px); font-weight:700; margin-top:8px;}
+  .section-head p{color:var(--text-muted); margin-top:12px; font-size:15.5px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:start;}
+  .about-grid p{color:var(--text-muted); font-size:16px; margin-bottom:16px;}
+  .fact-list{display:flex; flex-direction:column; gap:0;}
+  .fact-list .fact{
+    display:flex; justify-content:space-between; padding:14px 0;
+    border-bottom:1px solid var(--line); font-size:14.5px;
+  }
+  .fact-list .fact span:first-child{color:var(--text-muted); font-family:'JetBrains Mono'; font-size:12.5px; text-transform:uppercase; letter-spacing:0.05em;}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .skill-card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px;
+  }
+  .skill-card h3{font-size:15px; font-family:'JetBrains Mono'; color:var(--accent); margin-bottom:16px; text-transform:uppercase; letter-spacing:0.05em;}
+  .pill-row{display:flex; flex-wrap:wrap; gap:9px;}
+  .pill{
+    font-size:13px; padding:7px 13px; border-radius:100px;
+    border:1px solid var(--line-strong); color:var(--text);
+    font-family:'JetBrains Mono';
+    background:var(--bg-panel-2);
+  }
+
+  /* EDUCATION timeline */
+  .timeline{position:relative; padding-left:48px;}
+  .timeline::before{
+    content:''; position:absolute; left:17px; top:8px; bottom:8px; width:1px;
+    background:var(--line-strong);
+  }
+  .t-item{position:relative; padding-bottom:36px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-num{
+    position:absolute; left:-48px; top:0; width:34px; height:34px; border-radius:50%;
+    background:var(--bg-panel); border:1px solid var(--accent); color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono'; font-size:12px; font-weight:600;
+  }
+  .t-item h3{font-size:17px; font-weight:600; margin-bottom:4px;}
+  .t-item .t-sub{color:var(--text-muted); font-size:14px; margin-bottom:6px;}
+  .t-item .t-meta{font-family:'JetBrains Mono'; font-size:12px; color:var(--accent);}
+
+  /* WORKSHOPS */
+  .card-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+  .work-card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px;
+  }
+  .work-card .tag{
+    display:inline-block; font-family:'JetBrains Mono'; font-size:11px; color:var(--amber);
+    background:var(--amber-dim); border:1px solid rgba(255,180,84,0.35);
+    padding:4px 10px; border-radius:100px; margin-bottom:14px;
+  }
+  .work-card h3{font-size:18px; margin-bottom:10px;}
+  .work-card ul{padding-left:18px; color:var(--text-muted); font-size:14.5px; display:flex; flex-direction:column; gap:6px;}
+
+  /* CERTS */
+  .cert-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .cert-item{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:12px;
+    padding:20px 16px; text-align:center; font-size:13.5px; font-weight:500;
+  }
+  .cert-item .ico{font-family:'JetBrains Mono'; color:var(--accent); font-size:20px; margin-bottom:10px; display:block;}
+
+  /* LANGUAGES */
+  .lang-row{display:flex; flex-wrap:wrap; gap:10px;}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .contact-card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; transition:border-color .2s, transform .2s;
+  }
+  .contact-card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .contact-card .k{font-family:'JetBrains Mono'; font-size:11.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;}
+  .contact-card .v{font-size:16px; font-weight:600; word-break:break-word;}
+
+  footer{border-top:1px solid var(--line); padding:32px 0; text-align:center; color:var(--text-muted); font-size:13px; font-family:'JetBrains Mono';}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; padding-top:56px;}
+    .about-grid{grid-template-columns:1fr; gap:32px;}
+    .skills-grid{grid-template-columns:1fr;}
+    .card-grid{grid-template-columns:1fr;}
+    .cert-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><span class="mark">DH</span> Dhanial Hannan</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#workshops">Workshops</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="resume.pdf" download>Download Resume</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap" style="border-top:none;">
+  <div>
+    <div class="eyebrow">Available for opportunities · 2026</div>
+    <h1>Building <span>AI systems</span> and tracing what's <span>real</span> in digital media.</h1>
+    <p class="lede">B.E. in Artificial Intelligence & Data Science, focused on algorithm design, data analysis, and AI-driven problem solving — with hands-on training in deepfake detection and media forensics.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:dhanialhannan@gmail.com">Email Me</a>
+      <a class="btn btn-ghost" href="#workshops">See My Training →</a>
+    </div>
+    <div class="quick-stats">
+      <div><div class="num">7.75</div><div class="lbl">CGPA / 10</div></div>
+      <div><div class="num">4</div><div class="lbl">AI PROJECTS</div></div>
+      <div><div class="num">7</div><div class="lbl">LANGUAGES SPOKEN</div></div>
+    </div>
+  </div>
+
+  <div class="scan-card">
+    <div class="scan-top">
+      <span class="mono">ID_VERIFICATION.LOG</span>
+      <span class="status-dot"><i></i>ACTIVE</span>
+    </div>
+    <div class="avatar">
+      <img src="photo.jpg" alt="Dhanial Abdul Hannan" style="width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:12px;">
+      <span class="verify-tag">✓ VERIFIED</span>
+    </div>
+    <div class="readout">
+      <div><div class="k">Focus</div><div class="v">AI · Data Science</div></div>
+      <div><div class="k">Interest</div><div class="v">Media Forensics</div></div>
+      <div><div class="k">Location</div><div class="v">Karnataka, IN</div></div>
+      <div><div class="k">Status</div><div class="v">AI Engineer Trainee</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">About</div>
+      <h2 style="margin-bottom:20px;">Professional Summary</h2>
+      <p>Aspiring Artificial Intelligence and Data Science professional with a strong foundation in algorithm design, data analysis, and programming.</p>
+      <p>Adept at solving complex problems through AI-driven solutions, with a keen interest in cybersecurity, full stack development, and media forensics.</p>
+      <p>Seeking a challenging opportunity to apply technical and analytical skills to real-world projects in a forward-thinking organization.</p>
+    </div>
+    <div class="reveal fact-list">
+      <div class="fact"><span>Degree</span><span>B.E. AI & Data Science</span></div>
+      <div class="fact"><span>Institute</span><span>Coorg Institute of Technology</span></div>
+      <div class="fact"><span>Soft Skills</span><span>Problem-Solving, Leadership</span></div>
+      <div class="fact"><span>Adaptability</span><span>Quick Learner, Flexible</span></div>
+      <div class="fact"><span>Phone</span><span>+91 96068 58524</span></div>
+      <div class="fact"><span>LinkedIn</span><span>dhanial-hannan-260a47261</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Skills</div>
+      <h2>Technical Toolkit</h2>
+      <p>Languages, frameworks, and platforms used across coursework, workshops, and personal projects.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>Languages</h3>
+        <div class="pill-row">
+          <span class="pill">C</span><span class="pill">Python</span><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Libraries & Frameworks</h3>
+        <div class="pill-row">
+          <span class="pill">NumPy</span><span class="pill">Pandas</span><span class="pill">Matplotlib</span><span class="pill">OpenCV</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Tools & Platforms</h3>
+        <div class="pill-row">
+          <span class="pill">MS Office</span><span class="pill">Power BI</span><span class="pill">GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Experience</div>
+      <h2>Internship</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-num">01</div>
+        <h3>AI Engineer Trainee</h3>
+        <div class="t-sub">Inventeron Technologies and Business Solutions LLP</div>
+        <div class="t-meta">Feb 2026 – May 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Projects</div>
+      <h2>Built During My Internship</h2>
+      <p>Applied AI projects built as part of my AI Engineer Trainee role, spanning computer vision, biometrics, and automation.</p>
+    </div>
+    <div class="card-grid">
+      <div class="work-card reveal">
+        <span class="tag">COMPUTER VISION · BIOMETRICS</span>
+        <h3>Deep Learning Blood Group Detection Using Fingerprint</h3>
+        <ul>
+          <li>Built a deep learning model to predict blood group from fingerprint patterns.</li>
+          <li>Applied image preprocessing and CNN-based feature extraction for classification.</li>
+        </ul>
+      </div>
+      <div class="work-card reveal">
+        <span class="tag">COMPUTER VISION</span>
+        <h3>Face Recognition Attendance System</h3>
+        <ul>
+          <li>Developed a real-time face recognition pipeline to automate attendance marking.</li>
+          <li>Used OpenCV for face detection and recognition with a live camera feed.</li>
+        </ul>
+      </div>
+      <div class="work-card reveal">
+        <span class="tag">AI AGENTS · HEALTHCARE</span>
+        <h3>Psoriacare AI Agent</h3>
+        <ul>
+          <li>Built an AI agent concept to assist with psoriasis care guidance and tracking.</li>
+          <li>Explored AI-driven interaction for health-focused use cases.</li>
+        </ul>
+      </div>
+      <div class="work-card reveal">
+        <span class="tag">COMPUTER VISION · AUTOMATION</span>
+        <h3>Virtual Mouse</h3>
+        <ul>
+          <li>Built a hand-gesture controlled virtual mouse using real-time hand tracking.</li>
+          <li>Mapped hand landmark coordinates to cursor movement and click actions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Education</div>
+      <h2>Academic Timeline</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-num">01</div>
+        <h3>B.E. in Artificial Intelligence & Data Science</h3>
+        <div class="t-sub">Coorg Institute of Technology, Ponnampet, Karnataka</div>
+        <div class="t-meta">Pursuing · 2026 · CGPA 7.75/10</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-num">02</div>
+        <h3>Diploma in Civil Engineering</h3>
+        <div class="t-sub">Government Polytechnic College, Kushalnagar, Karnataka</div>
+        <div class="t-meta">2023 · 95.5%</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-num">03</div>
+        <h3>Pre-University Education (PUC)</h3>
+        <div class="t-sub">Al-Ameen PU College, Bangalore, Karnataka</div>
+        <div class="t-meta">2020 · 74.3%</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-num">04</div>
+        <h3>SSLC (State Board)</h3>
+        <div class="t-sub">Shushruti Vidya Samste, Bangalore, Karnataka</div>
+        <div class="t-meta">2018 · 70.0%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workshops">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Workshops & Training</div>
+      <h2>Hands-On Experience</h2>
+    </div>
+    <div class="card-grid">
+      <div class="work-card reveal">
+        <span class="tag">MEDIA FORENSICS</span>
+        <h3>Deepfake Technology</h3>
+        <div class="t-sub" style="margin-bottom:12px; color:var(--text-muted); font-size:13px;">EyeseC Cyber Security Solutions Pvt. Ltd — May 2024</div>
+        <ul>
+          <li>Studied cybersecurity threats from synthetic media and deepfakes.</li>
+          <li>Learned AI-based detection, digital watermarking, and media forensics.</li>
+          <li>Participated in hands-on simulations for deepfake identification.</li>
+        </ul>
+      </div>
+      <div class="work-card reveal">
+        <span class="tag">ALGORITHMS</span>
+        <h3>Analysis and Design of Algorithms</h3>
+        <div class="t-sub" style="margin-bottom:12px; color:var(--text-muted); font-size:13px;">Workshop — Feb 2025</div>
+        <ul>
+          <li>Practical experience in Divide & Conquer, Greedy, Dynamic Programming, and Backtracking.</li>
+          <li>Focused on computational efficiency and optimization in real-world applications.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Certifications</div>
+      <h2>Verified Credentials</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-item reveal"><span class="ico">◆</span>Full Stack Development</div>
+      <div class="cert-item reveal"><span class="ico">◆</span>Adobe Photoshop</div>
+      <div class="cert-item reveal"><span class="ico">◆</span>Digital Marketing Workshop</div>
+      <div class="cert-item reveal"><span class="ico">◆</span>Animated Presentations (PowerPoint)</div>
+    </div>
+
+    <div style="margin-top:56px;" class="reveal">
+      <div class="eyebrow">Languages Known</div>
+      <div class="lang-row">
+        <span class="pill">English</span><span class="pill">Kannada</span><span class="pill">Hindi</span>
+        <span class="pill">Malayalam</span><span class="pill">Beary</span><span class="pill">Urdu</span><span class="pill">Coorgi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Resume</div>
+      <h2>View My Resume</h2>
+      <p>Preview it below, or download the PDF to keep a copy.</p>
+    </div>
+    <div class="reveal" style="display:flex; justify-content:flex-end; margin-bottom:16px;">
+      <a class="btn btn-primary" href="resume.pdf" download>Download PDF</a>
+    </div>
+    <div class="reveal" style="border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--bg-panel);">
+      <iframe src="resume.pdf" title="Dhanial Abdul Hannan Resume" style="width:100%; height:820px; border:0; display:block;"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's Work Together</h2>
+      <p>Open to internships and entry-level roles in AI, data science, and full stack development.</p>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="mailto:dhanialhannan@gmail.com">
+        <div class="k">Email</div>
+        <div class="v">dhanialhannan@gmail.com</div>
+      </a>
+      <a class="contact-card reveal" href="tel:+919606858524">
+        <div class="k">Phone</div>
+        <div class="v">+91 96068 58524</div>
+      </a>
+      <a class="contact-card reveal" href="https://linkedin.com/in/dhanial-hannan-260a47261" target="_blank" rel="noopener">
+        <div class="k">LinkedIn</div>
+        <div class="v">dhanial-hannan-260a47261</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Dhanial Abdul Hannan · Built with HTML/CSS/JS
+</footer>
+
+<script>
+  document.querySelectorAll('.reveal').forEach(el=>{
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.15});
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
